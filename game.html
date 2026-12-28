@@ -13,7 +13,7 @@
     <!-- Klang-Aufnahmen gleich mitladen, nicht erst nach dem Programm -->
     <link rel="preload" as="fetch" type="application/octet-stream" crossorigin href="./assets/klang-Dy-6k4Ob.bin" />
     <title>Gulp</title>
-    <script type="module" crossorigin src="./assets/index-BfVMrSTo.js"></script>
+    <script type="module" crossorigin src="./assets/index-Gf7wqLQR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/apply-DLJJ6pEP.js">
     <link rel="modulepreload" crossorigin href="./assets/CanvasPool-BnW6MI-_.js">
     <link rel="modulepreload" crossorigin href="./assets/canvasUtils-9TE6VgGt.js">
@@ -23,7 +23,39 @@
     <link rel="stylesheet" crossorigin href="./assets/apply-DKz1vhwK.css">
     <link rel="stylesheet" crossorigin href="./assets/index-D3aztJmK.css">
   </head>
-  <body>
+  <body class="loading">
+    <!-- Ladebildschirm: steht hier, damit man ihn vor dem Programm sieht (Logik: src/app/loading.ts). Farben wie in den
+         Tokens, die sind hier noch nicht da. Alles bewegt sich nur über transform und opacity: läuft auch, wenn es rechnet. -->
+    <style>body.loading{background:#0b0a26}body.loading #ui *{animation-play-state:paused!important}#load{--p:.04;--x:0px;--y:0px;--s:1;z-index:9999;touch-action:none;background:#0b0a26;place-items:center;transition:background-color .35s .12s;display:grid;position:fixed;top:0;bottom:0;left:0;right:0}#load svg{width:100%;height:100%;position:absolute;top:0;bottom:0;left:0;right:0}.ld-gulp{aspect-ratio:1;width:min(58vw,250px);transition:transform .5s cubic-bezier(.3,0,.2,1),opacity .22s .36s;position:relative}.ld-bob{animation:2.6s ease-in-out infinite ld-bob;position:absolute;top:0;bottom:0;left:0;right:0}.ld-dome{clip-path:inset(0 0 14%);background:#1c1244;border-radius:50%;width:51.8%;height:51.8%;position:absolute;top:21%;left:24.1%;overflow:hidden;transform:translateZ(0)}.ld-goo{width:100%;height:100%;transform:translateY(calc(96% - 88% * var(--p)));transition:transform .6s cubic-bezier(.25,.7,.3,1);position:absolute;top:0;left:0}.ld-front{clip-path:inset(59.375% 0 0)}#load .ld-wave{width:300%;height:112%;animation:1.9s linear infinite ld-wave;top:0;bottom:auto;left:-100%;right:auto}#load .ld-open{opacity:0}#load.awake .ld-open{opacity:1}#load.awake .ld-shut{opacity:0}#load.out{pointer-events:none;background-color:#0000}#load.out .ld-gulp{transform:translate(var(--x), var(--y)) scale(var(--s));opacity:0}.ld-again{background:#45d06a;border:0;border-radius:50%;width:64px;height:64px;padding:16px;position:absolute;bottom:14%;box-shadow:0 5px #1f7f45}.ld-again[hidden]{display:none}#load .ld-again svg{display:block;position:static}@keyframes ld-bob{50%{transform:translateY(-3%)rotate(-1.5deg)}}@keyframes ld-wave{to{transform:translate(33.333%)}}@media (prefers-reduced-motion:reduce){.ld-bob,.ld-wave{animation:none}}</style>
+    <div id="load" role="progressbar" aria-label="Gulp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4">
+      <div class="ld-gulp"><div class="ld-bob">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><ellipse cx="64" cy="76" rx="56" ry="14.3" fill="none" stroke="#ff5fa2" stroke-width="6.5"/><ellipse cx="64" cy="76" rx="49.5" ry="12.7" fill="none" stroke="#ff9a4d" stroke-width="6.5"/><ellipse cx="64" cy="76" rx="43.5" ry="11.1" fill="none" stroke="#ffd66b" stroke-width="5.5"/><ellipse cx="64" cy="76" rx="60.2" ry="18.4" fill="none" stroke="#1a1040" stroke-width="3"/><ellipse cx="64" cy="76" rx="39.8" ry="7.6" fill="none" stroke="#1a1040" stroke-width="3"/><path d="M32.6 84A39.5 39.5 0 1 1 95.4 84Z" fill="#1a1040"/><path d="M36.5 84A36.5 36.5 0 1 1 91.5 84Z" fill="#7cf0ff"/></svg>
+        <div class="ld-dome"><div class="ld-goo"><svg class="ld-wave" viewBox="0 0 300 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q12.5 0 25 5T50 5T75 5T100 5T125 5T150 5T175 5T200 5T225 5T250 5T275 5T300 5V112H0Z" fill="#8a5cf5"/><path d="M0 5Q12.5 0 25 5T50 5T75 5T100 5T125 5T150 5T175 5T200 5T225 5T250 5T275 5T300 5" fill="none" stroke="#c9b0ff" stroke-width="3"/></svg></div></div>
+        <svg viewBox="0 0 128 128" aria-hidden="true"><path d="M41.5 44.5A27.5 27.5 0 0 1 54 34.3" fill="none" stroke="#fff6e4" stroke-width="4" stroke-linecap="round" opacity=".85"/><ellipse cx="42.5" cy="66.5" rx="4.8" ry="3" fill="#ff5fa2" opacity=".75"/><ellipse cx="85.5" cy="66.5" rx="4.8" ry="3" fill="#ff5fa2" opacity=".75"/><path d="M58 67.5q6 5 12 0" fill="none" stroke="#fff6e4" stroke-width="3" stroke-linecap="round"/></svg>
+        <svg class="ld-shut" viewBox="0 0 128 128" aria-hidden="true"><path d="M43.5 54q7.5 7 15 0" fill="none" stroke="#fff6e4" stroke-width="3.4" stroke-linecap="round"/><path d="M69.5 54q7.5 7 15 0" fill="none" stroke="#fff6e4" stroke-width="3.4" stroke-linecap="round"/></svg><svg class="ld-open" viewBox="0 0 128 128" aria-hidden="true"><ellipse cx="51" cy="54" rx="8.6" ry="10.4" fill="#fff6e4"/><ellipse cx="52.4" cy="55" rx="5.4" ry="7" fill="#1a1040"/><circle cx="49.6" cy="51.2" r="2.5" fill="#fff6e4"/><ellipse cx="77" cy="54" rx="8.6" ry="10.4" fill="#fff6e4"/><ellipse cx="75.6" cy="55" rx="5.4" ry="7" fill="#1a1040"/><circle cx="75.6" cy="51.2" r="2.5" fill="#fff6e4"/></svg>
+        <svg class="ld-front" viewBox="0 0 128 128" aria-hidden="true"><ellipse cx="64" cy="76" rx="56" ry="14.3" fill="none" stroke="#ff5fa2" stroke-width="6.5"/><ellipse cx="64" cy="76" rx="49.5" ry="12.7" fill="none" stroke="#ff9a4d" stroke-width="6.5"/><ellipse cx="64" cy="76" rx="43.5" ry="11.1" fill="none" stroke="#ffd66b" stroke-width="5.5"/><ellipse cx="64" cy="76" rx="60.2" ry="18.4" fill="none" stroke="#1a1040" stroke-width="3"/><ellipse cx="64" cy="76" rx="39.8" ry="7.6" fill="none" stroke="#1a1040" stroke-width="3"/></svg>
+      </div></div>
+      <button type="button" class="ld-again" aria-label="Reload" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg></button>
+    </div>
+    <script>
+      // Kommt das Programm nicht an (Netz weg), bleibt niemand vor einem ewigen Bild sitzen: Knopf zum Neuladen
+      (function () {
+        var el = document.getElementById('load');
+        var b = el.querySelector('.ld-again');
+        var last = '';
+        var still = 0;
+        b.onclick = function () { location.reload(); };
+        function show() { b.hidden = false; }
+        addEventListener('error', function (e) { if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName) && e.target.rel !== 'preload') show(); }, true);
+        var t = setInterval(function () {
+          if (!el.isConnected) return clearInterval(t);
+          var now = el.getAttribute('aria-valuenow');
+          still = now === last ? still + 1 : 0;
+          last = now;
+          if (still >= 20) show();
+        }, 1000);
+      })();
+    </script>
     <!-- Weltall (PixiJS/WebGL) liegt unten, die Oberfläche (HTML) darüber. -->
     <canvas id="scene" aria-label="Gulp"></canvas>
     <div id="ui"></div>
