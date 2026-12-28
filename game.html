@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="robots" content="noindex">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#050816" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Tab-Symbol aus Code: Gulp mit Ring. Das echte App-Icon kommt in Phase 15. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1026'/%3E%3Cellipse cx='32' cy='36' rx='26' ry='8' fill='none' stroke='%23ffd66b' stroke-width='5'/%3E%3Ccircle cx='32' cy='30' r='16' fill='%23120a2e' stroke='%238ff0ff' stroke-width='2'/%3E%3Ccircle cx='26' cy='28' r='4' fill='%23fff'/%3E%3Ccircle cx='38' cy='28' r='4' fill='%23fff'/%3E%3Cpath d='M6 36a26 8 0 0 0 52 0' fill='none' stroke='%23ffd66b' stroke-width='5'/%3E%3C/svg%3E"
+    />
+    <!-- Klang-Aufnahmen gleich mitladen, nicht erst nach dem Programm -->
+    <link rel="preload" as="fetch" type="application/octet-stream" crossorigin href="./assets/klang-Dy-6k4Ob.bin" />
+    <title>Gulp</title>
+    <script type="module" crossorigin src="./assets/index-m6PmgzGE.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/apply-DfwFLUvX.js">
+    <link rel="modulepreload" crossorigin href="./assets/CanvasPool-BnW6MI-_.js">
+    <link rel="modulepreload" crossorigin href="./assets/canvasUtils-9TE6VgGt.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderTargetSystem-6eajhXQC.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-DkuAENfS.js">
+    <link rel="modulepreload" crossorigin href="./assets/getTexelRangeRects-B2vtqfuE.js">
+    <link rel="stylesheet" crossorigin href="./assets/apply-DKz1vhwK.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CPS3T-9A.css">
+  </head>
+  <body>
+    <!-- Weltall (PixiJS/WebGL) liegt unten, die Oberfläche (HTML) darüber. -->
+    <canvas id="scene" aria-label="Gulp"></canvas>
+    <div id="ui"></div>
+  </body>
+</html>
